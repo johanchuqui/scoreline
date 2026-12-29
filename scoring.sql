@@ -1,3 +1,4 @@
+WITH results AS (  
     SELECT users.username,
         picks.predicted_result,
         picks.predicted_home_goals,
@@ -11,4 +12,14 @@
         END AS actual_result
     FROM picks
     JOIN users ON users.id = picks.user_id
-    JOIN matches ON matches.id = picks.match_id;
+    JOIN matches ON matches.id = picks.match_id
+)
+SELECT username, 
+    predicted_result, 
+    actual_result,
+    CASE
+        WHEN predicted_home_goals = home_goals AND predicted_away_goals = away_goals THEN 5
+        WHEN predicted_result = actual_result THEN 3
+        ELSE 0
+    END AS points
+FROM results;
