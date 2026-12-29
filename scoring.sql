@@ -13,6 +13,7 @@ WITH results AS (
     FROM picks
     JOIN users ON users.id = picks.user_id
     JOIN matches ON matches.id = picks.match_id
+    WHERE matches.status = 'finished'
 )
 SELECT username, 
     predicted_result, 
