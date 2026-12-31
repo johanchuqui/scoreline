@@ -28,9 +28,23 @@ public class PickController {
             .query(Boolean.class)
             .optional()
             .orElse(false);
-
         if(!open) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Picks are closed for this match");
+        }
+
+        int picksInRound = db.sql("""
+            SELECT COUNT(*)
+            FROM picks
+            JOIN matches ON matches.id = picks.match_id
+            WHERE picks.user_id = :userId
+            AND matches.round_id = (SELECT round_id FROM matches WHERE id = :matchId)
+            """)
+            .param("userId", pick.userId())
+            .param("matchId", pick.matchId())
+            .query(Integer.class)
+            .single();
+        if(picksInRound >= 8){
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Used all 8 picks for this round");
         }
     
         db.sql("""

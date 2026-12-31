@@ -35,3 +35,6 @@ VALUES (2, '2027-04-02', '2027-04-08');
 
 INSERT INTO matches (competition, round_id, kickoff_time, home_team_id, away_team_id)
 VALUES ('Premier League', 2, '2027-04-03 12:30-04', 1, 2);
+
+INSERT INTO matches (competition, round_id, kickoff_time, home_team_id, away_team_id)
+VALUES ('Premier League', 2, '2027-04-04 11:00-04', 2, 1);
