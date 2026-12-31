@@ -38,6 +38,7 @@ public class PickController {
             JOIN matches ON matches.id = picks.match_id
             WHERE picks.user_id = :userId
             AND matches.round_id = (SELECT round_id FROM matches WHERE id = :matchId)
+            AND picks.match_id <> :matchId
             """)
             .param("userId", pick.userId())
             .param("matchId", pick.matchId())
@@ -50,6 +51,12 @@ public class PickController {
         db.sql("""
             INSERT INTO picks (user_id, match_id, predicted_result, predicted_home_goals, predicted_away_goals)
             VALUES (:userId, :matchId, :predictedResult, :predictedHomeGoals, :predictedAwayGoals)
+            ON CONFLICT (user_id, match_id)
+            DO UPDATE SET
+                predicted_result = EXCLUDED.predicted_result,
+                predicted_home_goals = EXCLUDED.predicted_home_goals,
+                predicted_away_goals = EXCLUDED.predicted_away_goals
+    
             """)
             .param("userId", pick.userId())
             .param("matchId", pick.matchId())
